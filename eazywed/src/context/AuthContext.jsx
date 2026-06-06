@@ -7,6 +7,16 @@ import { useNavigate } from "react-router-dom"
 
 const AuthContext = createContext()
 
+const normalizeIndianPhone = (value) => {
+  if (!value) return value
+  const digits = value.replace(/\D/g, "")
+  if (!digits) return value.trim()
+  if (digits.length === 10) return `+91${digits}`
+  if (digits.length === 12 && digits.startsWith("91")) return `+${digits}`
+  if (value.trim().startsWith("+")) return `+${digits}`
+  return value.trim()
+}
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -76,14 +86,23 @@ export const AuthProvider = ({ children }) => {
     checkAuthStatus()
   }, [])
 
-  const signIn = async (phone) => {
-    if (!phone) {
-      toast.error("Input Error: Phone is required", { toastId: "signInInput" })
+  const signIn = async (phone, password) => {
+    if (!phone || !password) {
+      toast.error("Input Error: Phone and password are required", { toastId: "signInInput" })
       return false
     }
     setLoading(true)
     try {
-      await api.post("/users/sign-in", { phone })
+      const normalizedPhone = normalizeIndianPhone(phone)
+      const res = await api.post("/users/sign-in", { phone: normalizedPhone, password })
+      setUser(res.data.user)
+
+      if (res.data.user.role === "vendor") {
+        navigate("/vendor/dashboard", { replace: true })
+      } else {
+        navigate("/dashboard", { replace: true })
+      }
+
       return true
     } catch (err) {
       toast.error(err.response?.data?.message || "Sign-in failed", { toastId: "signIn" })
@@ -93,62 +112,20 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
-  const verifySignInOtp = async (phone, otp) => {
-    if (!otp) {
-      toast.error("Input Error: OTP is required", { toastId: "verifySignInInput" })
+  const signUp = async (full_name, phone, password) => {
+    if (!full_name || !phone || !password) {
+      toast.error("Input Error: Full name, phone, and password are required", { toastId: "signUpInput" })
       return false
     }
     setLoading(true)
     try {
-      const res = await api.post("/users/verify-sign-in-otp", { phone, otp })
-      setUser(res.data.user)
-
-      // Navigate based on user role
-      if (res.data.user.role === "vendor") {
-        navigate("/vendor/dashboard", { replace: true })
-      } else {
-        navigate("/dashboard", { replace: true })
-      }
-
-      return true
-    } catch (err) {
-      toast.error(err.response?.data?.message || "OTP verification failed", { toastId: "verifySignIn" })
-      return false
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const signUp = async (full_name, phone) => {
-    if (!full_name || !phone) {
-      toast.error("Input Error: Full name and phone are required", { toastId: "signUpInput" })
-      return false
-    }
-    setLoading(true)
-    try {
-      await api.post("/users/sign-up", { full_name, phone })
-      return true
-    } catch (err) {
-      toast.error(err.response?.data?.message || "Sign-up failed", { toastId: "signUp" })
-      return false
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const verifySignUpOtp = async (full_name, phone, otp) => {
-    if (!otp) {
-      toast.error("Input Error: OTP is required", { toastId: "verifySignUpInput" })
-      return false
-    }
-    setLoading(true)
-    try {
-      const res = await api.post("/users/verify-sign-up-otp", { full_name, phone, otp })
+      const normalizedPhone = normalizeIndianPhone(phone)
+      const res = await api.post("/users/sign-up", { full_name, phone: normalizedPhone, password })
       setUser(res.data.user)
       navigate("/dashboard", { replace: true })
       return true
     } catch (err) {
-      toast.error(err.response?.data?.message || "OTP verification failed", { toastId: "verifySignUp" })
+      toast.error(err.response?.data?.message || "Sign-up failed", { toastId: "signUp" })
       return false
     } finally {
       setLoading(false)
@@ -181,7 +158,8 @@ export const AuthProvider = ({ children }) => {
     }
     setLoading(true)
     try {
-      await api.post("/admins/request-otp", { phone })
+      const normalizedPhone = normalizeIndianPhone(phone)
+      await api.post("/admins/request-otp", { phone: normalizedPhone })
       return true
     } catch (err) {
       toast.error(err.response?.data?.message || "OTP request failed", { toastId: "adminOtpRequest" })
@@ -198,7 +176,8 @@ export const AuthProvider = ({ children }) => {
     }
     setLoading(true)
     try {
-      await api.post("/admins/verify-otp", { phone, otp })
+      const normalizedPhone = normalizeIndianPhone(phone)
+      await api.post("/admins/verify-otp", { phone: normalizedPhone, otp })
       navigate("/admin/reset-password", { replace: true })
       return true
     } catch (err) {
@@ -265,7 +244,8 @@ export const AuthProvider = ({ children }) => {
     }
     setLoading(true)
     try {
-      await api.post("/vendor/request-otp", { phone })
+      const normalizedPhone = normalizeIndianPhone(phone)
+      await api.post("/vendor/request-otp", { phone: normalizedPhone })
       return true
     } catch (err) {
       toast.error(err.response?.data?.message || "OTP request failed", { toastId: "vendorOtpRequest" })
@@ -282,7 +262,8 @@ export const AuthProvider = ({ children }) => {
     }
     setLoading(true)
     try {
-      await api.post("/vendor/verify-otp", { phone, otp })
+      const normalizedPhone = normalizeIndianPhone(phone)
+      await api.post("/vendor/verify-otp", { phone: normalizedPhone, otp })
       navigate("/vendor/reset-password", { replace: true })
       return true
     } catch (err) {
@@ -326,7 +307,8 @@ export const AuthProvider = ({ children }) => {
     setLoading(true)
     try {
       const formData = new FormData()
-      formData.append("phone", phone)
+      const normalizedPhone = normalizeIndianPhone(phone)
+      formData.append("phone", normalizedPhone)
       formData.append("password", password)
       formData.append("brand_icon", brand_icon)
       Object.keys(vendorRequest).forEach((key) => {
@@ -373,9 +355,7 @@ export const AuthProvider = ({ children }) => {
         loading,
         isLoading,
         signIn,
-        verifySignInOtp,
         signUp,
-        verifySignUpOtp,
         adminLogin,
         requestAdminOtp,
         verifyAdminOtp,

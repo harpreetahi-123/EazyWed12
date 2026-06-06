@@ -6,7 +6,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, "Phone number is required"],
       unique: true,
-      match: [/^\+923[0-4][0-9]{8}$/, "Phone must be a valid Pakistani number starting with +923"],
+      match: [/^\+91[6-9][0-9]{9}$/, "Phone must be a valid Indian number starting with +91"],
     },
     username: {
       type: String,
@@ -26,12 +26,7 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       minlength: 8,
-      required: [
-        function () {
-          return this.role === "vendor"
-        },
-        "Password is required for vendors",
-      ],
+      required: [true, "Password is required"],
     },
     role: {
       type: String,
@@ -46,8 +41,8 @@ const userSchema = new mongoose.Schema(
         default: "canApply",
       },
       submittedAt: { type: Date },
-      phone_whatsapp: { type: String, match: [/^\+923[0-4][0-9]{8}$/, "Valid Pakistani number"] },
-      whatsapp_number: { type: String, match: [/^\+923[0-4][0-9]{8}$/, "Valid Pakistani number"] },
+      phone_whatsapp: { type: String, match: [/^\+91[6-9][0-9]{9}$/, "Valid Indian number"] },
+      whatsapp_number: { type: String, match: [/^\+91[6-9][0-9]{9}$/, "Valid Indian number"] },
       category: {
         type: String,
         enum: [
@@ -76,8 +71,8 @@ const userSchema = new mongoose.Schema(
       lastRejectionTime: { type: Date }, // For cooldown after multiple rejections
     },
     vendorDetails: {
-      phone_whatsapp: { type: String, match: [/^\+923[0-4][0-9]{8}$/, "Valid Pakistani number"] },
-      whatsapp_number: { type: String, match: [/^\+923[0-4][0-9]{8}$/, "Valid Pakistani number"] },
+      phone_whatsapp: { type: String, match: [/^\+91[6-9][0-9]{9}$/, "Valid Indian number"] },
+      whatsapp_number: { type: String, match: [/^\+91[6-9][0-9]{9}$/, "Valid Indian number"] },
       category: {
         type: String,
         enum: [

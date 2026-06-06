@@ -34,7 +34,7 @@ name: {
   },
   city: {
     type: String,
-    enum: ["Lahore", "Karachi", "Islamabad"],
+    enum: ["Delhi", "Mumbai", "Chennai", "Kolkata"],
     required: [true, "City is required"],
   },
   front_image: {

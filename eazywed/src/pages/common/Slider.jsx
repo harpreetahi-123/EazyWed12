@@ -6,9 +6,9 @@ const Slider = ({ category, data, index }) => {
   const navigate = useNavigate();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [filteredData, setFilteredData] = useState([]);
-  const [activeLocation, setActiveLocation] = useState('Lahore');
+  const [activeLocation, setActiveLocation] = useState('Delhi');
 
-  const locations = ['Lahore', 'Islamabad', 'Karachi'];
+  const locations = ['Delhi', 'Mumbai', 'Chennai', 'Kolkata'];
   const theme = index % 2 === 0 ? 'dark' : 'light';
 
   useEffect(() => {

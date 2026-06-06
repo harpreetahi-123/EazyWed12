@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './SearchBar.css';
 
-const SearchBar = ({ onSearch, trendingSearches }) => {
+const SearchBar = ({ onSearch = () => {}, trendingSearches = [] }) => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('serviceCity');
   const [service, setService] = useState('');
@@ -76,10 +76,10 @@ const SearchBar = ({ onSearch, trendingSearches }) => {
           <div className="searchField">
             <select value={city} onChange={(e) => setCity(e.target.value)}>
               <option value="">Select City</option>
-              <option value="Lahore">Lahore</option>
-              <option value="Islamabad">Islamabad</option>
-              <option value="Karachi">Karachi</option>
-              <option value="Rawalpindi">Rawalpindi</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Kolkata">Kolkata</option>
             </select>
           </div>
           <button type="submit" className="searchBtn">Search</button>

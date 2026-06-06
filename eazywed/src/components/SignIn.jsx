@@ -4,33 +4,22 @@
 import { useState } from "react"
 import { useNavigate, Link } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
-import { Modal, Button } from "react-bootstrap"
+import { Button } from "react-bootstrap"
 import { ToastContainer } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
-import pkFlag from "../assets/images/pk-flag.png"
+import inFlag from "../assets/images/in-flag.svg"
 import onboardingImg from "../assets/images/onboarding.png"
 import "../styles/admin-auth.css"
 
 const SignIn = () => {
-  const [phone, setPhone] = useState("+92")
-  const [otp, setOtp] = useState("")
-  const [showOtpModal, setShowOtpModal] = useState(false)
-  const { signIn, verifySignInOtp, loading } = useAuth()
+  const [phone, setPhone] = useState("+91")
+  const [password, setPassword] = useState("")
+  const { signIn, loading } = useAuth()
   const navigate = useNavigate()
 
   const handlePhoneSubmit = async (e) => {
     e.preventDefault()
-    const success = await signIn(phone)
-    if (success) setShowOtpModal(true)
-  }
-
-  const handleOtpSubmit = async (e) => {
-    e.preventDefault()
-    const success = await verifySignInOtp(phone, otp)
-    if (success) {
-      setShowOtpModal(false)
-      navigate("/dashboard")
-    }
+    await signIn(phone, password)
   }
 
   return (
@@ -45,13 +34,24 @@ const SignIn = () => {
             <h5>Login</h5>
             <label htmlFor="phone">Contact Number *</label>
             <div className="phone-area">
-              <img src={pkFlag || "/placeholder.svg"} alt="Pakistan Flag" />
+              <img src={inFlag || "/placeholder.svg"} alt="India Flag" />
               <input
                 type="text"
                 name="phone"
                 id="phone"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
+                required
+              />
+            </div>
+            <label htmlFor="password">Password *</label>
+            <div className="name-area">
+              <input
+                type="password"
+                name="password"
+                id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 required
               />
             </div>
@@ -73,25 +73,6 @@ const SignIn = () => {
           </form>
         </div>
       </div>
-
-      <Modal show={showOtpModal} onHide={() => setShowOtpModal(false)} centered dialogClassName="otp-modal">
-        <Modal.Body className="otp-modal-content">
-          <h6>Enter OTP</h6>
-          <input
-            type="text"
-            id="otpInput"
-            placeholder="Enter the OTP sent to your number"
-            value={otp}
-            onChange={(e) => setOtp(e.target.value)}
-          />
-          <Button className="verify-button" onClick={handleOtpSubmit} disabled={loading}>
-            {loading ? "Verifying..." : "Verify"}
-          </Button>
-          <Button className="cancel-button" onClick={() => setShowOtpModal(false)}>
-            Cancel
-          </Button>
-        </Modal.Body>
-      </Modal>
 
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar />
     </>

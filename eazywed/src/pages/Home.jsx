@@ -68,7 +68,7 @@ const Home = () => {
           <img src={heroBanner} alt="Hero Banner" />
         </div>
         <div className="heroHeading">
-          <h1>Plan your <span>Shadi</span> in 3 minutes</h1>
+          <h1>Plan your <span>wedding</span> in 3 minutes</h1>
         </div>
         <SearchBar onSearch={handleSearch} trendingSearches={trendingSearches} />
         <div className="vendorArea">

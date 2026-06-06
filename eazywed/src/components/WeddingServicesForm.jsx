@@ -62,7 +62,7 @@ const WeddingServicesForm = () => {
         id: "cities_covered",
         label: "Cities Covered *",
         type: "text",
-        placeholder: "e.g., Lahore, Islamabad",
+        placeholder: "e.g., Delhi, Mumbai",
         required: true,
       },
       {
@@ -156,7 +156,7 @@ const WeddingServicesForm = () => {
         id: "cities_covered",
         label: "Cities Covered *",
         type: "text",
-        placeholder: "e.g., Lahore, Islamabad",
+        placeholder: "e.g., Delhi, Mumbai",
         required: true,
       },
       {
@@ -197,7 +197,7 @@ const WeddingServicesForm = () => {
         id: "cities_covered",
         label: "Cities Covered *",
         type: "text",
-        placeholder: "e.g., Lahore, Islamabad",
+        placeholder: "e.g., Delhi, Mumbai",
         required: true,
       },
       {
@@ -627,9 +627,10 @@ const WeddingServicesForm = () => {
               required
             >
               <option value="">Select City</option>
-              <option value="Lahore">Lahore</option>
-              <option value="Karachi">Karachi</option>
-              <option value="Islamabad">Islamabad</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Kolkata">Kolkata</option>
             </select>
           </div>
 
@@ -691,7 +692,7 @@ const WeddingServicesForm = () => {
               value={formData.address}
               onChange={handleChange}
               required
-              placeholder="e.g., 123 Main St, Lahore"
+              placeholder="e.g., 123 MG Road, Delhi"
             />
           </div>
 
@@ -729,7 +730,7 @@ const WeddingServicesForm = () => {
           </div>
 
           <div className="form-group">
-            <label htmlFor="price_range">Price Range (PKR, e.g., 1000-3000) *</label>
+            <label htmlFor="price_range">Price Range (INR, e.g., 1000-3000) *</label>
             <input
               type="text"
               id="price_range"
@@ -850,7 +851,7 @@ const WeddingServicesForm = () => {
                   />
                 </div>
                 <div className="form-group">
-                  <label>Price (PKR)</label>
+                  <label>Price (INR)</label>
                   <input
                     type="number"
                     value={pkg.price}

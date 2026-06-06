@@ -9,12 +9,12 @@ import { useAuth } from "../context/AuthContext"
 import { Button } from "react-bootstrap"
 import { ToastContainer } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
-import pkFlag from "../assets/images/pk-flag.png"
+import inFlag from "../assets/images/in-flag.svg"
 import onboardingImg from "../assets/images/onboarding.png"
 // import "../styles/admin-auth.css"
 
 const AdminLogin = () => {
-  const [identifier, setIdentifier] = useState("+92")
+  const [identifier, setIdentifier] = useState("+91")
   const [password, setPassword] = useState("")
   const { adminLogin, loading } = useAuth()
   const navigate = useNavigate()
@@ -39,7 +39,7 @@ const AdminLogin = () => {
             <h5>Admin Login</h5>
             <label htmlFor="identifier">Username or Phone *</label>
             <div className="phone-area">
-              <img src={pkFlag || "/placeholder.svg"} alt="Pakistan Flag" />
+              <img src={inFlag || "/placeholder.svg"} alt="India Flag" />
               <input
                 type="text"
                 name="identifier"

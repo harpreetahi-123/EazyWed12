@@ -26,7 +26,7 @@ const serviceSchema = new mongoose.Schema({
   name: { type: String, required: [true, "Service name is required"] },
   city: {
     type: String,
-    enum: ["Lahore", "Karachi", "Islamabad"],
+    enum: ["Delhi", "Mumbai", "Chennai", "Kolkata"],
     required: [true, "City is required"],
   },
   photos: {

@@ -8,18 +8,18 @@ import { Button, Modal } from "react-bootstrap"
 import { ToastContainer, toast } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
 import onboardingImg from "../assets/images/onboarding.png"
-import pkFlag from "../assets/images/pk-flag.png"
+import inFlag from "../assets/images/in-flag.svg"
 import "../styles/vendor-auth.css"
 
 const VendorSignup = () => {
   const [formData, setFormData] = useState({
-    phone: "+92",
+    phone: "+91",
     password: "",
     retypePassword: "",
     vendorRequest: {
       full_name: "",
       email: "",
-      whatsapp_number: "+92",
+      whatsapp_number: "+91",
       instagram_link: "",
       facebook_link: "",
       booking_email: "",
@@ -173,7 +173,7 @@ const VendorSignup = () => {
             />
             <label htmlFor="phone">Contact Number *</label>
             <div className="phone-area">
-              <img src={pkFlag || "/placeholder.svg"} alt="Pakistan Flag" />
+              <img src={inFlag || "/placeholder.svg"} alt="India Flag" />
               <input
                 type="text"
                 name="phone"
@@ -204,7 +204,7 @@ const VendorSignup = () => {
 
             <label htmlFor="vendorRequest.whatsapp_number">WhatsApp Number</label>
             <div className="phone-area">
-              <img src={pkFlag || "/placeholder.svg"} alt="Pakistan Flag" />
+              <img src={inFlag || "/placeholder.svg"} alt="India Flag" />
               <input
                 type="text"
                 name="vendorRequest.whatsapp_number"

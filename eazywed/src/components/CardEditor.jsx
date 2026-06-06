@@ -1436,7 +1436,7 @@ const CardEditor = () => {
       } else {
         formData.append("price_per_card", 500)
         formData.append("quantity_available", 100)
-        formData.append("city", "Lahore")
+        formData.append("city", "Delhi")
         formData.append("design_time", "7-10 days")
         formData.append("description", "Customizable wedding card")
         formData.append("format", "PNG")

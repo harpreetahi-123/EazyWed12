@@ -39,7 +39,7 @@ const Deals = () => {
       try {
         const filterData = await fetchServiceFilters()
         const cities = filterData.cities || []
-        const requiredCities = ["Lahore", "Islamabad", "Karachi"]
+        const requiredCities = ["Delhi", "Mumbai", "Chennai", "Kolkata"]
         const mergedCities = [...new Set([...cities, ...requiredCities])]
 
         setFilters({
@@ -227,7 +227,7 @@ const Deals = () => {
                         <div className="deals-card-divider"></div>
                         <div className="deals-card-footer">
                           <div className="deals-card-footer-title">{service.title}</div>
-                          <div className="deals-card-footer-price">Starting at PKR {service.price?.toLocaleString()}</div>
+                          <div className="deals-card-footer-price">Starting at INR {service.price?.toLocaleString()}</div>
                         </div>
                       </div>
                     </div>

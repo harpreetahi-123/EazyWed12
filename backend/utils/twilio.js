@@ -4,6 +4,10 @@ import { TWILIO_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE, NODE_ENV } from "../config
 const client = twilio(TWILIO_SID, TWILIO_AUTH_TOKEN)
 
 export const sendOTP = async (phone, otp) => {
+  if (!TWILIO_SID || !TWILIO_AUTH_TOKEN || !TWILIO_PHONE) {
+    console.log(`OTP skipped (missing Twilio config) for ${phone}: ${otp}`)
+    return
+  }
   if (NODE_ENV === "development") {
     console.log(`Mock SMS to ${phone}: Your OTP is ${otp}`)
     return

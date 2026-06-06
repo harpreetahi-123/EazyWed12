@@ -1,17 +1,18 @@
 import User from "../models/User.js"
 import BlockedUsers from "../models/BlockedUsers.js"
-import OTP from "../models/OTP.js"
-import { sendOTP } from "../utils/twilio.js"
 import { generateToken } from "../middleware/auth.js"
-import { NODE_ENV } from "../config/env.js"
 import bcrypt from "bcrypt"
 import { uploadBrandIcon } from "../utils/cloudinary.js"
 
 export const signIn = async (req, res) => {
-  const { phone } = req.body
+  const { phone, password } = req.body
 
-  if (!phone) return res.status(400).json({ message: "Phone is required" })
-  if (!/^\+923[0-4][0-9]{8}$/.test(phone)) return res.status(400).json({ message: "Invalid Pakistani phone number" })
+  if (!phone || !password) {
+    return res.status(400).json({ message: "Phone and password are required" })
+  }
+  if (!/^\+91[6-9][0-9]{9}$/.test(phone)) {
+    return res.status(400).json({ message: "Invalid Indian phone number" })
+  }
 
   try {
     const user = await User.findOne({ phone })
@@ -20,68 +21,18 @@ export const signIn = async (req, res) => {
     const isBlocked = await BlockedUsers.findOne({ phone })
     if (isBlocked) return res.status(403).json({ message: "User is blocked" })
 
-    const otpRecord = await OTP.findOne({ phone, role: "user" }) // Always use "user" role for OTP
-    const now = new Date()
-    if (otpRecord && otpRecord.requestCount >= 5) {
-      const cooldownEnd = new Date(otpRecord.lastRequestTime.getTime() + 15 * 60 * 1000)
-      if (now < cooldownEnd) {
-        const waitTime = Math.ceil((cooldownEnd - now) / 60000)
-        return res.status(429).json({ message: `Too many requests. Please wait ${waitTime} minutes.` })
-      } else {
-        otpRecord.requestCount = 0
-      }
+    if (!user.password) {
+      return res.status(400).json({ message: "Password not set for this account" })
     }
 
-    const otp = Math.floor(100000 + Math.random() * 900000).toString()
-    const expiresAt = new Date(Date.now() + 10 * 60 * 1000)
+    const isMatch = await bcrypt.compare(password, user.password)
+    if (!isMatch) return res.status(401).json({ message: "Invalid credentials" })
 
-    await OTP.findOneAndUpdate(
-      { phone, role: "user" },
-      {
-        otpCode: otp,
-        expiresAt,
-        requestCount: (otpRecord?.requestCount || 0) + 1,
-        lastRequestTime: now,
-        verified: false,
-      },
-      { upsert: true },
-    )
-
-    await sendOTP(phone, otp)
-    res.status(200).json({ message: "OTP sent successfully" })
-  } catch (error) {
-    console.error("User sign-in error:", error)
-    res.status(500).json({ message: "Server error" })
-  }
-}
-
-export const verifySignInOtp = async (req, res) => {
-  const { phone, otp } = req.body
-
-  if (!phone || !otp) return res.status(400).json({ message: "Phone and OTP are required" })
-
-  try {
-    const user = await User.findOne({ phone })
-    if (!user) return res.status(404).json({ message: "User not found" })
-
-    const otpRecord = await OTP.findOne({ phone, otpCode: otp, role: "user" })
-    if (!otpRecord || new Date() > otpRecord.expiresAt) {
-      return res.status(400).json({ message: "Invalid or expired OTP" })
-    }
-
-    if (otpRecord.verified) {
-      return res.status(400).json({ message: "OTP has already been used" })
-    }
-
-    otpRecord.verified = true
-    await otpRecord.save()
-
-    // Generate token with user's actual role (user or vendor)
     const token = await generateToken(user._id, user.role)
     res
       .cookie("token", token, {
         httpOnly: true,
-        secure: NODE_ENV === "production",
+        secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
         maxAge: 60 * 60 * 1000,
       })
@@ -90,82 +41,36 @@ export const verifySignInOtp = async (req, res) => {
         message: "Login successful",
         user: { id: user._id, phone: user.phone, username: user.username, role: user.role },
       })
-
-    await OTP.deleteOne({ _id: otpRecord._id })
   } catch (error) {
-    console.error("User OTP verify error:", error)
+    console.error("User sign-in error:", error)
     res.status(500).json({ message: "Server error" })
   }
 }
 
 export const signUp = async (req, res) => {
-  const { full_name, phone } = req.body
+  const { full_name, phone, password } = req.body
 
-  if (!full_name || !phone) return res.status(400).json({ message: "Full name and phone are required" })
-  if (!/^\+923[0-4][0-9]{8}$/.test(phone)) return res.status(400).json({ message: "Invalid Pakistani phone number" })
+  if (!full_name || !phone || !password) {
+    return res.status(400).json({ message: "Full name, phone, and password are required" })
+  }
+  if (!/^\+91[6-9][0-9]{9}$/.test(phone)) {
+    return res.status(400).json({ message: "Invalid Indian phone number" })
+  }
+  if (password.length < 8) {
+    return res.status(400).json({ message: "Password must be at least 8 characters" })
+  }
 
   try {
     const existingUser = await User.findOne({ phone })
     if (existingUser) return res.status(400).json({ message: "Phone already registered" })
 
-    const otpRecord = await OTP.findOne({ phone, role: "user" })
-    const now = new Date()
-    if (otpRecord && otpRecord.requestCount >= 5) {
-      const cooldownEnd = new Date(otpRecord.lastRequestTime.getTime() + 15 * 60 * 1000)
-      if (now < cooldownEnd) {
-        const waitTime = Math.ceil((cooldownEnd - now) / 60000)
-        return res.status(429).json({ message: `Too many requests. Please wait ${waitTime} minutes.` })
-      } else {
-        otpRecord.requestCount = 0
-      }
-    }
-
-    const otp = Math.floor(100000 + Math.random() * 900000).toString()
-    const expiresAt = new Date(Date.now() + 10 * 60 * 1000)
-
-    await OTP.findOneAndUpdate(
-      { phone, role: "user" },
-      {
-        otpCode: otp,
-        expiresAt,
-        requestCount: (otpRecord?.requestCount || 0) + 1,
-        lastRequestTime: now,
-        verified: false,
-      },
-      { upsert: true },
-    )
-
-    await sendOTP(phone, otp)
-    res.status(200).json({ message: "OTP sent successfully", full_name })
-  } catch (error) {
-    console.error("User sign-up error:", error)
-    res.status(500).json({ message: "Server error" })
-  }
-}
-
-export const verifySignUpOtp = async (req, res) => {
-  const { full_name, phone, otp } = req.body
-
-  if (!full_name || !phone || !otp) return res.status(400).json({ message: "Full name, phone, and OTP are required" })
-
-  try {
-    const otpRecord = await OTP.findOne({ phone, otpCode: otp, role: "user" })
-    if (!otpRecord || new Date() > otpRecord.expiresAt) {
-      return res.status(400).json({ message: "Invalid or expired OTP" })
-    }
-
-    if (otpRecord.verified) {
-      return res.status(400).json({ message: "OTP has already been used" })
-    }
-
-    otpRecord.verified = true
-    await otpRecord.save()
-
-    const username = `user${phone.replace("+", "")}` // e.g., +923000000003 -> user923000000003
+    const username = `user${phone.replace("+", "")}`
+    const hashedPassword = await bcrypt.hash(password, 10)
     const user = await User.create({
       full_name,
       phone,
       username,
+      password: hashedPassword,
       role: "user",
     })
 
@@ -173,7 +78,7 @@ export const verifySignUpOtp = async (req, res) => {
     res
       .cookie("token", token, {
         httpOnly: true,
-        secure: NODE_ENV === "production",
+        secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
         maxAge: 60 * 60 * 1000,
       })
@@ -182,10 +87,8 @@ export const verifySignUpOtp = async (req, res) => {
         message: "Registration successful",
         user: { id: user._id, phone: user.phone, username: user.username, role: user.role },
       })
-
-    await OTP.deleteOne({ _id: otpRecord._id })
   } catch (error) {
-    console.error("User sign-up OTP verify error:", error)
+    console.error("User sign-up error:", error)
     res.status(500).json({ message: "Server error" })
   }
 }
@@ -199,7 +102,7 @@ export const registerVendor = async (req, res) => {
       missing: { phone: !phone, password: !password, category: !vendorRequest?.category },
     })
   }
-  if (!/^\+923[0-4][0-9]{8}$/.test(phone)) return res.status(400).json({ message: "Invalid Pakistani phone number" })
+    if (!/^\+91[6-9][0-9]{9}$/.test(phone)) return res.status(400).json({ message: "Invalid Indian phone number" })
   if (password.length < 8) return res.status(400).json({ message: "Password must be at least 8 characters" })
 
   if (!brand_icon) return res.status(400).json({ message: "Brand icon is required" })
@@ -333,7 +236,7 @@ export const verifyVendorOtp = async (req, res) => {
       return res.status(400).json({ message: "Brand icon data missing from OTP record" })
     }
 
-    const username = `user${phone.replace("+", "")}` // e.g., +923000000003 -> user923000000003
+    const username = `user${phone.replace("+", "")}` // e.g., +919876543210 -> user919876543210
 
     if (user) {
       if (user.vendorRequest.status === "approved") return res.status(400).json({ message: "Already a vendor" })

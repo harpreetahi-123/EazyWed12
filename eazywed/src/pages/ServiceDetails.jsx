@@ -223,7 +223,7 @@ const ServiceDetails = () => {
   };
 
   const getCoordinates = () => {
-    const defaultCoords = [31.5204, 74.3587]; // Fallback: Lahore center
+    const defaultCoords = [28.6139, 77.2090]; // Fallback: Delhi center
     if (service?.location_map) {
       const latLngMatch = service.location_map.match(/[@!3d](-?\d+\.\d+)[,!4d](-?\d+\.\d+)/);
       if (latLngMatch) {
@@ -352,7 +352,7 @@ const ServiceDetails = () => {
                   <i className="fab fa-whatsapp"></i> Contact via WhatsApp
                 </button>
               </div>
-              <div className="dp-price-range">{service.priceRange} PKR</div>
+              <div className="dp-price-range">{service.priceRange} INR</div>
             </div>
           </div>
         </div>
@@ -389,7 +389,7 @@ const ServiceDetails = () => {
                         <li className="dp-inclusion-item"><i className="fas fa-check"></i> {pkg.inclusions || 'No inclusions specified'}</li>
                       )}
                     </ul>
-                    <div className="dp-package-price">{pkg.price.toLocaleString()} PKR</div>
+                    <div className="dp-package-price">{pkg.price.toLocaleString()} INR</div>
                     {service.category === "Wedding Venues" && (
                       <div className="dp-quantity-selector">
                         <button

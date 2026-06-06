@@ -1,12 +1,5 @@
 import express from "express"
-import {
-  signIn,
-  verifySignInOtp,
-  signUp,
-  verifySignUpOtp,
-  registerVendor,
-  verifyVendorOtp,
-} from "../controllers/userController.js"
+import { signIn, signUp, registerVendor, verifyVendorOtp } from "../controllers/userController.js"
 import { normalizeVendorRequest } from "../middleware/vendorNormalizer.js"
 import { verifyToken, userCheck } from "../middleware/auth.js"
 import User from "../models/User.js"
@@ -14,9 +7,7 @@ import User from "../models/User.js"
 const router = express.Router()
 
 router.post("/sign-in", signIn)
-router.post("/verify-sign-in-otp", verifySignInOtp)
 router.post("/sign-up", signUp)
-router.post("/verify-sign-up-otp", verifySignUpOtp)
 router.post("/register-vendor", normalizeVendorRequest, registerVendor)
 router.post("/verify-vendor-otp", normalizeVendorRequest, verifyVendorOtp)
 // Example protected route

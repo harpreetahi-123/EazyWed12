@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom"
 import { Modal, Button } from "react-bootstrap"
 import { ToastContainer, toast } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
-import pkFlag from "../assets/images/pk-flag.png"
+import inFlag from "../assets/images/in-flag.svg"
 import onboardingImg from "../assets/images/contact-us.png"
 import axios from "axios"
 
@@ -16,7 +16,7 @@ import "./Contact.css"
 
 const ContactUs = () => {
   const [fullName, setFullName] = useState("")
-  const [phone, setPhone] = useState("+92")
+  const [phone, setPhone] = useState("+91")
   const [message, setMessage] = useState("")
   const [loading, setLoading] = useState(false)
   const [showSuccessModal, setShowSuccessModal] = useState(false)
@@ -36,7 +36,7 @@ const ContactUs = () => {
       if (response.status === 200) {
         setShowSuccessModal(true)
         setFullName("")
-        setPhone("+92")
+        setPhone("+91")
         setMessage("")
       }
     } catch (error) {
@@ -75,7 +75,7 @@ const ContactUs = () => {
 
             <label htmlFor="phone">Phone Number *</label>
             <div className="phone-area">
-              <img src={pkFlag || "/placeholder.svg"} alt="Pakistan Flag" />
+              <img src={inFlag || "/placeholder.svg"} alt="India Flag" />
               <input
                 type="text"
                 name="phone"
@@ -83,7 +83,7 @@ const ContactUs = () => {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
-                placeholder="+923xxxxxxxxx"
+                placeholder="+91XXXXXXXXXX"
               />
             </div>
 

@@ -7,12 +7,12 @@ import { useAuth } from "../context/AuthContext"
 import { Modal, Button } from "react-bootstrap"
 import { ToastContainer } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
-import pkFlag from "../assets/images/pk-flag.png"
+import inFlag from "../assets/images/in-flag.svg"
 import onboardingImg from "../assets/images/onboarding.png"
 // import "../styles/admin-auth.css"
 
 const VendorResetRequest = () => {
-  const [phone, setPhone] = useState("+92")
+  const [phone, setPhone] = useState("+91")
   const [otp, setOtp] = useState("")
   const [showOtpModal, setShowOtpModal] = useState(false)
   const { requestVendorOtp, verifyVendorOtp, loading } = useAuth()
@@ -44,7 +44,7 @@ const VendorResetRequest = () => {
           <form id="vendor-reset-request-form" onSubmit={handlePhoneSubmit}>
             <h5>Reset Password</h5>
             <div className="phone-area">
-              <img src={pkFlag || "/placeholder.svg"} alt="Pakistan Flag" />
+              <img src={inFlag || "/placeholder.svg"} alt="India Flag" />
               <input
                 type="text"
                 name="phone"

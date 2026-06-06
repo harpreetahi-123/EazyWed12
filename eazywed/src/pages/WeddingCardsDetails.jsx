@@ -290,7 +290,7 @@ const WeddingCardsDetails = () => {
                   <i className="fab fa-whatsapp"></i> Contact via WhatsApp
                 </button>
               </div>
-              <div className="dp-price-range">{card.pricePerCard.toLocaleString()} PKR</div>
+              <div className="dp-price-range">{card.pricePerCard.toLocaleString()} INR</div>
             </div>
           </div>
         </div>
@@ -300,7 +300,7 @@ const WeddingCardsDetails = () => {
           <div className="dp-package-details">
             <div className="dp-inclusions-section">
               <h4>Pricing</h4>
-              <div className="dp-package-price">{card.pricePerCard.toLocaleString()} PKR per card</div>
+              <div className="dp-package-price">{card.pricePerCard.toLocaleString()} INR per card</div>
               <div>Quantity Available: {card.quantityAvailable}</div>
               <div className="dp-quantity-selector">
                 <button onClick={() => setQuantity((prev) => Math.max(1, prev - 1))} disabled={quantity <= 1}>

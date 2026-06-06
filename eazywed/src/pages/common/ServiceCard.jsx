@@ -35,7 +35,7 @@ const ServiceCard = ({ service }) => {
           <div className="card-divider"></div>
           <div className="card-footer">
             <div className="card-footer-title">{service.title}</div>
-            <div className="card-footer-price">Starting at PKR {service.price}</div>
+            <div className="card-footer-price">Starting at INR {service.price}</div>
           </div>
         </Col>
       </Row>

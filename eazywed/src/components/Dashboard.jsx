@@ -397,7 +397,7 @@ const Dashboard = () => {
                 <h3 className="counter">{stats.estimations || 0}</h3>
                 <p className="label">Total Estimations</p>
                 <div className="stats-footer">
-                  <i className="fas fa-money-bill-wave me-1 text-success"></i> PKR {stats.totalEstimationCost?.toLocaleString() || 0}
+                  <i className="fas fa-money-bill-wave me-1 text-success"></i> INR {stats.totalEstimationCost?.toLocaleString() || 0}
                 </div>
               </div>
             </div>
@@ -487,9 +487,9 @@ const Dashboard = () => {
                           <tr key={service.service_id}>
                             <td>{service.name}</td>
                             <td>{service.package_name || 'N/A'}</td>
-                            <td>PKR {service.package_price.toLocaleString()}</td>
+                            <td>INR {service.package_price.toLocaleString()}</td>
                             <td>{service.quantity}</td>
-                            <td>PKR {(service.package_price * service.quantity).toLocaleString()}</td>
+                            <td>INR {(service.package_price * service.quantity).toLocaleString()}</td>
                             <td>
                               <div className="action-icons">
                                 <Button
@@ -516,9 +516,9 @@ const Dashboard = () => {
                           <tr key={card.card_id}>
                             <td>{card.name}</td>
                             <td>N/A</td>
-                            <td>PKR {card.price_per_card.toLocaleString()}</td>
+                            <td>INR {card.price_per_card.toLocaleString()}</td>
                             <td>{card.quantity}</td>
-                            <td>PKR {(card.price_per_card * card.quantity).toLocaleString()}</td>
+                            <td>INR {(card.price_per_card * card.quantity).toLocaleString()}</td>
                             <td>
                               <div className="action-icons">
                                 <Button
@@ -545,7 +545,7 @@ const Dashboard = () => {
                     </table>
                   </div>
                   <div className="d-flex justify-content-between mt-3">
-                    <h5>Total: PKR {estimation.total_cost.toLocaleString()}</h5>
+                    <h5>Total: INR {estimation.total_cost.toLocaleString()}</h5>
                   </div>
                 </div>
               ))
@@ -606,7 +606,7 @@ const Dashboard = () => {
                         <td>{booking.name}</td>
                         <td>{booking.status}</td>
                         <td>{new Date(booking.date).toLocaleDateString()}</td>
-                        <td>PKR {booking.price?.toLocaleString() || "N/A"}</td>
+                        <td>INR {booking.price?.toLocaleString() || "N/A"}</td>
                         <td>
                           <div className="action-icons">
                             <Button

@@ -629,7 +629,7 @@ const VendorDashboard = () => {
                           )}
                         </td>
                         <td>{card.type.charAt(0).toUpperCase() + card.type.slice(1)}</td>
-                        <td>PKR {card.price_per_card.toLocaleString()}</td>
+                        <td>INR {card.price_per_card.toLocaleString()}</td>
                         <td>{card.quantity_available}</td>
                         <td>
                           <span
@@ -751,7 +751,7 @@ const VendorDashboard = () => {
                             {booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
                           </span>
                         </td>
-                        <td>PKR {booking.price?.toLocaleString() || "N/A"}</td>
+                        <td>INR {booking.price?.toLocaleString() || "N/A"}</td>
                         <td>
                           <div className="action-icons">
                             <Button
@@ -824,7 +824,7 @@ const VendorDashboard = () => {
                 <h5>{selectedBooking.service_name || "Unnamed Booking"}</h5>
                 <p><strong>User:</strong> {selectedBooking.user_name}</p>
                 <p><strong>Date:</strong> {new Date(selectedBooking.date || selectedBooking.date_time).toLocaleDateString()}</p>
-                <p><strong>Price:</strong> PKR {selectedBooking.price?.toLocaleString() || "N/A"}</p>
+                <p><strong>Price:</strong> INR {selectedBooking.price?.toLocaleString() || "N/A"}</p>
               </div>
               
               <div className="mb-3">

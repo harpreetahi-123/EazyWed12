@@ -700,7 +700,7 @@ const AdminDashboard = () => {
                       <tr key={card.card_id}>
                         <td>{card.name}</td>
                         <td>{card.vendor_name}</td>
-                        <td>PKR {card.price}</td>
+                        <td>INR {card.price}</td>
                         <td>{card.status}</td>
                         <td>
                           <div className="action-icons">
@@ -1155,7 +1155,7 @@ const AdminDashboard = () => {
                         <div className="col-md-4 mb-3" key={index}>
                           <div className="package-card p-3 border rounded">
                             <h6 className="package-name">{pkg.name}</h6>
-                            <p className="package-price mb-2"><i className="fas fa-money-bill-wave me-1"></i> PKR {pkg.price.toLocaleString()}</p>
+                            <p className="package-price mb-2"><i className="fas fa-money-bill-wave me-1"></i> INR {pkg.price.toLocaleString()}</p>
                             {pkg.inclusions && (
                               <p className="package-inclusions small text-muted">
                                 <strong>Includes:</strong> {pkg.inclusions}
@@ -1323,7 +1323,7 @@ const AdminDashboard = () => {
                     <div className="col-md-6">
                       <p><strong><i className="fas fa-store me-2"></i>Vendor:</strong> {selectedCard.vendor_name}</p>
                       <p><strong><i className="fas fa-tag me-2"></i>Category:</strong> {selectedCard.type}</p>
-                      <p><strong><i className="fas fa-money-bill-alt me-2"></i>Price per Card:</strong> PKR {selectedCard.price ? selectedCard.price.toLocaleString() : selectedCard.price_per_card?.toLocaleString()}</p>
+                      <p><strong><i className="fas fa-money-bill-alt me-2"></i>Price per Card:</strong> INR {selectedCard.price ? selectedCard.price.toLocaleString() : selectedCard.price_per_card?.toLocaleString()}</p>
                     </div>
                     <div className="col-md-6">
                       <p><strong><i className="fas fa-cubes me-2"></i>Quantity Available:</strong> {selectedCard.quantity_available}</p>

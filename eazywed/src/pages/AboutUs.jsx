@@ -35,9 +35,9 @@ const AboutUs = () => {
 
       <div className="tagline-section">
         <p>
-          Browse Pakistan's largest collection of wedding photographers, bridal makeup artists, and venues
+          Browse India's largest collection of wedding photographers, bridal makeup artists, and venues
           <br />
-          to make your shaadi easy and stressless.
+          to make your wedding easy and stressless.
         </p>
       </div>
 

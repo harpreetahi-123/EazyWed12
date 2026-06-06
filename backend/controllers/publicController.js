@@ -629,10 +629,10 @@ export const submitContactInquiry = async (req, res) => {
     }
 
     // Normalize and validate phone number
-    const normalizedPhone = phone.replace(/\s/g, "").replace(/^0/, "+92");
-    const phoneRegex = /^\+92[0-9]{10}$/;
+    const normalizedPhone = phone.replace(/\s/g, "").replace(/^0/, "+91");
+    const phoneRegex = /^\+91[6-9][0-9]{9}$/;
     if (!phoneRegex.test(normalizedPhone)) {
-      return res.status(400).json({ message: "Invalid phone number format. Use +923xxxxxxxxx" });
+      return res.status(400).json({ message: "Invalid phone number format. Use +91XXXXXXXXXX" });
     }
 
     // Validate message length

@@ -362,7 +362,7 @@ const WeddingCardForm = () => {
           </div>
 
           <div className="form-group">
-            <label htmlFor="price_per_card">Price Per Card (PKR) *</label>
+            <label htmlFor="price_per_card">Price Per Card (INR) *</label>
             <input
               type="number"
               id="price_per_card"
@@ -399,9 +399,10 @@ const WeddingCardForm = () => {
               required
             >
               <option value="">Select City</option>
-              <option value="Lahore">Lahore</option>
-              <option value="Karachi">Karachi</option>
-              <option value="Islamabad">Islamabad</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Kolkata">Kolkata</option>
             </select>
           </div>
 
